@@ -32,14 +32,18 @@ const ProductDetails = () => {
   } = product;
 
   useEffect(() => {
-    fetch(`http://localhost:3000/bids/${id}`)
+    fetch(`http://localhost:3000/bids/${id}`, {
+      headers: {
+        authorization: `Bearer ${user.accessToken}`,
+      },
+    })
       .then((res) => res.json())
       .then((data) => {
         console.log(data);
         setBids(data);
       })
       .catch((error) => console.error(error.message));
-  }, [id]);
+  }, [id, user]);
 
   const handleBuyProduct = () => {
     console.log(user);
